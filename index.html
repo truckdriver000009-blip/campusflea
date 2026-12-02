@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CampusFlea - discover, join and manage college events.">
+  <title>CampusFlea | Campus events, one place</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">C</span> campus<span>flea</span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  <nav id="navLinks">
+    <a href="#events">Explore events</a><a href="#clubs">Clubs</a><a href="#about">About</a>
+    <button class="btn btn-outline" id="loginBtn">Log in</button>
+    <button class="btn btn-primary" id="organizeBtn">Organize an event ↗</button>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="live-dot"></span> YOUR CAMPUS. YOUR COMMUNITY.</div>
+    <h1>Make campus<br><span>memorable.</span></h1>
+    <p>Find your people, discover what's happening, and be part of something bigger. Every campus moment starts here.</p>
+    <div class="hero-actions"><a class="btn btn-primary btn-large" href="#events">Explore events <span>↗</span></a><button class="btn btn-light btn-large" id="heroOrganize">Host an event</button></div>
+    <div class="hero-proof"><div class="avatar-stack"><i>A</i><i>R</i><i>H</i><i>+</i></div><span><b>Join your campus community</b><small>Events, clubs & new experiences</small></span></div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-image"></div>
+    <div class="floating-card fc-top"><span class="fc-icon">✦</span><div><b>Something's happening</b><small>Find your next favourite event</small></div></div>
+    <div class="floating-card fc-bottom"><div class="mini-avatars"><i>🎨</i><i>🎸</i><i>💻</i></div><div><b>3 communities</b><small>Waiting to meet you</small></div></div>
+    <div class="visual-sticker">MAKE<br>IT HAPPEN!</div>
+  </div>
+</section>
+
+<section class="stats-strip">
+  <div><strong id="statEvents">04</strong><span>Featured events</span></div><div><strong>04</strong><span>Event categories</span></div><div><strong>∞</strong><span>Ways to connect</span></div><div class="strip-note">Good things happen<br>when we get together. <span>↗</span></div>
+</section>
+
+<section class="section events-section" id="events">
+  <div class="section-heading"><div><div class="eyebrow">FIND YOUR NEXT THING</div><h2>Happening <span>on campus.</span></h2><p>From big-stage moments to hands-on workshops, there's a place for you.</p></div><a href="#events" class="text-link">All events ↗</a></div>
+  <div class="event-toolbar"><div class="filters" id="filters"><button class="filter active" data-category="All">All events</button><button class="filter" data-category="Cultural">🎭 Cultural</button><button class="filter" data-category="Technical">💻 Technical</button><button class="filter" data-category="Sports">⚽ Sports</button><button class="filter" data-category="Workshop">✏️ Workshop</button></div><input id="searchInput" class="search" placeholder="⌕  Search events..." aria-label="Search events"></div>
+  <div class="event-grid" id="eventGrid"><div class="loading">Loading campus events…</div></div>
+</section>
+
+<section class="organizer-band">
+  <div class="organizer-art"><div class="art-circle">✳</div><div class="art-ticket">YOUR IDEA<br>DESERVES<br>A STAGE.</div></div>
+  <div><div class="eyebrow">FOR THE DOERS & DREAMERS</div><h2>Have an idea?<br><span>Bring it to life.</span></h2><p>From club meetups to campus-wide festivals, create an event and bring your community together.</p><button class="btn btn-dark btn-large" id="bandOrganize">Create an event ↗</button></div>
+</section>
+
+<section class="section clubs-section" id="clubs">
+  <div class="section-heading"><div><div class="eyebrow">FIND YOUR PEOPLE</div><h2>There's a club <span>for that.</span></h2><p>Meet the communities making campus more interesting.</p></div></div>
+  <div class="club-grid" id="clubGrid"><div class="loading">Loading clubs…</div></div>
+</section>
+
+<section class="bottom-cta" id="about"><div class="eyebrow">CAMPUS LIFE, CONNECTED</div><h2>Don't just hear<br>about it. <span>Be there.</span></h2><a class="btn btn-primary btn-large" href="#events">Find your next event ↗</a></section>
+</main>
+
+<footer><a class="brand" href="#"><span class="brand-mark">C</span> campus<span>flea</span></a><span>Made for campus, made for community.</span><span>© 2026 CampusFlea</span></footer>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+    <div class="eyebrow">CAMPUSFLEA</div><h2 id="modalTitle">Join the moment.</h2><p id="modalIntro">Fill in your details to continue.</p>
+    <form id="modalForm"><div id="modalFields"></div><button class="btn btn-primary btn-large full" type="submit" id="modalSubmit">Continue ↗</button></form>
+    <div class="form-message" id="formMessage" role="status"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
